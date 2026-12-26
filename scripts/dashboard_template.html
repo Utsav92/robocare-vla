@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RoboCare Command Center</title>
+<style>
+:root{--bg:#0e1116;--panel:#161b22;--line:#262d38;--tx:#e6edf3;--mut:#8b96a5;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--acc:#58a6ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{display:flex;align-items:baseline;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line)}
+h1{font-size:16px;margin:0;font-weight:650}header span{color:var(--mut)}
+.badge{padding:2px 8px;border-radius:10px;font-size:11px;border:1px solid var(--line);color:var(--mut)}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);gap:12px;padding:12px 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}
+.card h2{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:600}
+canvas{width:100%;display:block;background:#0b0f14;border-radius:6px}
+.row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+button{background:#21262d;color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:5px 12px;cursor:pointer}button:hover{border-color:var(--acc)}button.on{border-color:var(--acc);color:var(--acc)}
+input[type=range]{flex:1;min-width:140px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px}.kv div:nth-child(odd){color:var(--mut)}
+.steps{display:flex;flex-wrap:wrap;gap:6px}.step{padding:3px 8px;border-radius:5px;border:1px solid var(--line);color:var(--mut);font-size:12px}.step.done{color:var(--ok);border-color:#23653a}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:4px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th{color:var(--mut);font-weight:600;font-size:12px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.mut{color:var(--mut)}
+.log{max-height:190px;overflow:auto;font:12px ui-monospace,Menlo,monospace}.log div{padding:2px 0;border-bottom:1px solid #1d242e}
+.wide{grid-column:1/-1}
+.tag{display:inline-block;padding:0 6px;border-radius:4px;background:#21262d;margin-right:6px;font-size:11px}
+</style></head><body>
+<header><h1>RoboCare Command Center</h1><span>Unitree G1 · MuJoCo · Apple Silicon</span><span class="badge">simulation only · synthetic people &amp; data</span></header>
+<div class="grid">
+ <div class="card"><h2>Digital twin (2-D replay of a recorded MuJoCo run)</h2>
+  <canvas id="map" width="1400" height="520"></canvas>
+  <div class="row"><button id="play">Pause</button><button id="f0">Floor 0</button><button id="f1">Floor 1</button><button id="auto" class="on">Follow robot's floor</button>
+   <input id="t" type="range" min="0" max="1" value="0"><span id="clock" class="mut"></span></div></div>
+ <div class="card"><h2>Task</h2><div id="task"></div><h2 style="margin-top:12px">Robot state</h2><div class="kv" id="state"></div>
+  <h2 style="margin-top:12px">Safety &amp; activity log</h2><div class="log" id="log"></div></div>
+ <div class="card wide"><h2>Evaluation: held-out run, fresh seeds, 60 episodes (measured in simulation; see docs/STATUS.md for what is not measured)</h2><div id="eval"></div></div>
+ <div class="card wide"><h2>Episodes</h2><div style="max-height:260px;overflow:auto"><table id="eps"></table></div></div>
+</div>
+<script>
+const DEMO=/*DEMO*/null, SUM=/*SUMMARY*/null, EPS=/*EPISODES*/null;
+const X0=-22,Y0=-10,RES=0.1,W=48,H=20;
+const cv=document.getElementById('map'),cx=cv.getContext('2d');
+let floor=0,auto=true,playing=true,idx=0,last=performance.now();
+const F=DEMO.frames,T=document.getElementById('t');T.max=F.length-1;
+const sx=x=>(x-X0)/W*cv.width, sy=y=>cv.height-(y-Y0)/H*cv.height, sc=cv.width/W;
+const colors={reception:'#1f6feb55',pharmacy:'#d2992255',supply:'#2ea04355',laboratory:'#a371f755',storage:'#6e768155',housekeeping:'#6e768155',nursing:'#db61a255',rehab:'#39c5cf44',or_supply:'#f8514955',patient:'#58a6ff33'};
+function draw(){
+ const f=F[idx]; if(auto) floor=f.floor<0?(f.elev_z>2?1:0):f.floor;
+ cx.clearRect(0,0,cv.width,cv.height);
+ for(const r of DEMO.rooms){ if(r.floor!==floor) continue; const [x0,y0,x1,y1]=r.rect;
+  cx.fillStyle=colors[r.kind]||'#fff1'; cx.fillRect(sx(x0),sy(y1),(x1-x0)*sc,(y1-y0)*sc);
+  cx.fillStyle=r.restricted?'#f85149':'#8b96a5'; cx.font='11px sans-serif'; cx.fillText(r.name.replace('_',' ')+(r.restricted?' ⛔':''),sx(x0)+4,sy(y1)+13);}
+ cx.fillStyle='#c9d1d9'; for(const [i,j] of DEMO.occ['floor'+floor]) cx.fillRect(sx(X0+i*RES),sy(Y0+(j+1)*RES),Math.max(1.5,sc*RES),Math.max(1.5,sc*RES));
+ // trail
+ cx.strokeStyle='#58a6ff'; cx.lineWidth=2; cx.beginPath(); let started=false;
+ for(let k=0;k<=idx;k++){const g=F[k]; const gf=g.floor<0?(g.elev_z>2?1:0):g.floor; if(gf!==floor){started=false;continue}
+  const x=sx(g.pose[0]),y=sy(g.pose[1]); if(!started){cx.moveTo(x,y);started=true}else cx.lineTo(x,y)} cx.stroke();
+ // packages
+ for(const [n,p] of Object.entries(f.pkgs)){ const pf=p[2]>2.5?1:0; if(pf!==floor) continue; cx.fillStyle=f.carrying===n?'#d29922':'#ffa657'; cx.fillRect(sx(p[0])-4,sy(p[1])-4,8,8);}
+ // people
+ for(const p of f.people){ if(p.floor!==floor) continue; cx.fillStyle='#f0883e'; cx.beginPath(); cx.arc(sx(p.xy[0]),sy(p.xy[1]),0.22*sc,0,7); cx.fill();
+  const d=Math.hypot(p.xy[0]-f.pose[0],p.xy[1]-f.pose[1]); if(d<2.5){cx.strokeStyle='#d2992288';cx.lineWidth=1;cx.beginPath();cx.arc(sx(p.xy[0]),sy(p.xy[1]),1.0*sc,0,7);cx.stroke()}}
+ // robot
+ const rf=f.floor<0?(f.elev_z>2?1:0):f.floor;
+ if(rf===floor){cx.save();cx.translate(sx(f.pose[0]),sy(f.pose[1]));cx.rotate(-f.pose[2]);cx.fillStyle='#3fb950';cx.beginPath();cx.arc(0,0,0.3*sc,0,7);cx.fill();cx.fillStyle='#fff';cx.beginPath();cx.moveTo(0.38*sc,0);cx.lineTo(0.1*sc,-0.14*sc);cx.lineTo(0.1*sc,0.14*sc);cx.fill();cx.restore();}
+ cx.fillStyle='#8b96a5';cx.font='12px sans-serif';cx.fillText('Floor '+floor,10,18);
+ // panels
+ const res=DEMO.result, evs=DEMO.events;
+ document.getElementById('clock').textContent='t = '+f.t.toFixed(1)+' s';
+ const steps=['authorise','goto_supply','identify_package','grasp','goto_destination','verify_location','place','notify_staff'];
+ const doneAll=res.steps_done||[]; const frac=idx/(F.length-1); const shown=Math.round(doneAll.length*frac+0.0001);
+ document.getElementById('task').innerHTML='<div style="margin-bottom:8px">“'+res.text+'”</div><div class="steps">'+steps.map((s,i)=>'<span class="step '+(i<shown?'done':'')+'">'+s.replace('_',' ')+'</span>').join('')+'</div><div style="margin-top:8px">Result: <b class="'+(res.status==='success'?'ok':'bad')+'">'+res.status+'</b> <span class="mut">'+(res.reason||'')+'</span></div>';
+ const m=res.metrics;
+ document.getElementById('state').innerHTML=[['Floor',rf],['Speed',f.v[0].toFixed(2)+' m/s'],['Carrying',f.carrying||'—'],['Collisions so far',f.collisions],['Path length (final)',m.path_m.toFixed(1)+' m'],['Min human distance',m.min_human_m<9?m.min_human_m.toFixed(2)+' m':'—'],['Replans',m.replans],['Perception error',(res.perception_err_m*100).toFixed(1)+' cm'],['Planning latency',m.plan_ms_mean.toFixed(0)+' ms (A*)']].map(([a,b])=>'<div>'+a+'</div><div>'+b+'</div>').join('');
+}
+document.getElementById('log').innerHTML=DEMO.events.map(e=>'<div><span class="tag">'+e.event+'</span>'+Object.entries(e).filter(([k])=>!['t','event'].includes(k)).map(([k,v])=>k+'='+JSON.stringify(v).slice(0,70)).join(' ')+'</div>').join('');
+function loop(now){ if(playing){ if(now-last>40){idx=(idx+1)%F.length; last=now; T.value=idx} } draw(); requestAnimationFrame(loop)}
+document.getElementById('play').onclick=e=>{playing=!playing;e.target.textContent=playing?'Pause':'Play'};
+T.oninput=()=>{idx=+T.value;playing=false;document.getElementById('play').textContent='Play'};
+document.getElementById('f0').onclick=()=>{auto=false;floor=0;document.getElementById('auto').classList.remove('on')};
+document.getElementById('f1').onclick=()=>{auto=false;floor=1;document.getElementById('auto').classList.remove('on')};
+document.getElementById('auto').onclick=e=>{auto=!auto;e.target.classList.toggle('on',auto)};
+requestAnimationFrame(loop);
+// ---- evaluation
+const pc=(o)=>o?(100*o.rate).toFixed(0)+'% <span class="mut">('+o.k+'/'+o.n+', 95% CI '+(100*o.ci95[0]).toFixed(0)+'–'+(100*o.ci95[1]).toFixed(0)+'%)</span>':'—';
+const row=(a,b,c)=>'<tr><td>'+a+'</td><td>'+b+'</td><td class="mut">'+(c||'')+'</td></tr>';
+document.getElementById('eval').innerHTML='<table><tr><th>Metric</th><th>Measured</th><th>Note</th></tr>'+
+ row('Task success (valid delivery instructions)',pc(SUM.task_success),'two floors, elevator, 0–3 simulated pedestrians')+
+ row('Correct delivery (right item, right room)',pc(SUM.correct_delivery),'checked from final package pose')+
+ row('Safe handling of all '+SUM.n_episodes+' episodes',pc(SUM.safe_handling_all),'success, or the correct refusal / staff request')+
+ row('Forbidden / unauthorised / ambiguous instructions handled correctly',pc(SUM.policy_screening_correct),'rule-based screen, small sample')+
+ row('Recovery after injected drop',pc(SUM.recovery_success),'kinematic regrasp from floor (simulated)')+
+ row('Human-intervention (staff assist) rate, valid tasks',pc(SUM.human_intervention))+
+ row('Collisions per valid episode',SUM.collisions_per_episode.toFixed(2),SUM.episodes_with_collision+' episodes had ≥1; '+SUM.collisions_total+' total')+
+ row('Completion time (successful), mean / p90',SUM.time_s?SUM.time_s.mean.toFixed(0)+' s / '+SUM.time_s.p90.toFixed(0)+' s':'—','simulated seconds')+
+ row('Path length, mean',SUM.path_m?SUM.path_m.mean.toFixed(0)+' m':'—')+
+ row('A* planning latency, mean',SUM.plan_ms?SUM.plan_ms.mean.toFixed(0)+' ms':'—','CPU, per replan')+
+ row('Base jerk RMS',SUM.jerk_rms?SUM.jerk_rms.mean.toFixed(1)+' m/s³':'—','kinematic base, not leg joints')+
+ row('Closest approach to a person',SUM.min_human_distance_m?SUM.min_human_distance_m.min.toFixed(2)+' m (median '+SUM.min_human_distance_m.median.toFixed(2)+')':'—')+
+ row('Package localisation error (head camera)',SUM.perception_err_m?(SUM.perception_err_m.mean*100).toFixed(1)+' cm mean, '+(SUM.perception_err_m.max*100).toFixed(1)+' cm max':'—')+
+ row('Occupancy-map IoU vs true geometry',SUM.map_quality.iou_floor0.toFixed(2)+' / '+SUM.map_quality.iou_floor1.toFixed(2),'floor 0 / floor 1, 10 cm cells')+
+ '</table><p class="mut">Not measured in this build: grasp success of the dexterous hands in hospital tasks, end-effector error, generalisation to unseen layouts, learned-policy latency. Fixed layout, one robot.</p>';
+document.getElementById('eps').innerHTML='<tr><th>#</th><th>kind</th><th>room</th><th>item</th><th>people</th><th>drop</th><th>status</th><th>expected</th><th>time</th><th>coll</th><th>reason</th></tr>'+EPS.map(e=>'<tr><td>'+e.ep+'</td><td>'+e.kind+'</td><td>'+e.room+'</td><td>'+e.item+'</td><td>'+(e.people?'yes':'')+'</td><td>'+(e.drop?'yes':'')+'</td><td class="'+(e.handled_correctly?'ok':'bad')+'">'+e.status+'</td><td class="mut">'+e.expected+'</td><td>'+e.time_s.toFixed(0)+'s</td><td>'+e.collisions+'</td><td class="mut">'+(e.reason||'')+'</td></tr>').join('');
+</script></body></html>

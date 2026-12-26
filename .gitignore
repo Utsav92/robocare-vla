@@ -1,0 +1,15 @@
+.venv
+.venv_warp
+third_party
+.pytest_cache
+__pycache__/
+*.blend1
+MUJOCO_LOG.TXT
+# NVIDIA-derived scene exports and large data stay private
+ue_export/
+results/
+data_demos.npz
+checkpoints/*
+!checkpoints/vla/
+checkpoints/vla/*
+!checkpoints/vla/bc.pt

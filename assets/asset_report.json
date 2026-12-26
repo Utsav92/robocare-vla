@@ -1,0 +1,229 @@
+{
+ "bed": {
+  "dims_m": [
+   2.06,
+   0.93,
+   0.95
+  ],
+  "z_min": 0.0,
+  "tris": 488,
+  "materials": [
+   "M_Steel",
+   "M_Mattress",
+   "M_WhitePlastic",
+   "M_Rubber"
+  ],
+  "uv": true
+ },
+ "bedside": {
+  "dims_m": [
+   0.52,
+   0.5,
+   0.6
+  ],
+  "z_min": 0.0,
+  "tris": 36,
+  "materials": [
+   "M_WoodLight",
+   "M_WhitePlastic",
+   "M_Steel"
+  ],
+  "uv": true
+ },
+ "patient_chair": {
+  "dims_m": [
+   0.5,
+   0.5,
+   0.825
+  ],
+  "z_min": 0.0,
+  "tris": 72,
+  "materials": [
+   "M_FabricBlue",
+   "M_Steel"
+  ],
+  "uv": true
+ },
+ "waiting_chair": {
+  "dims_m": [
+   0.555,
+   0.55,
+   0.8
+  ],
+  "z_min": 0.0,
+  "tris": 72,
+  "materials": [
+   "M_FabricBlue",
+   "M_Steel"
+  ],
+  "uv": true
+ },
+ "handover_table": {
+  "dims_m": [
+   0.8,
+   0.6,
+   0.8
+  ],
+  "z_min": 0.0,
+  "tris": 60,
+  "materials": [
+   "M_WhitePlastic",
+   "M_Steel"
+  ],
+  "uv": true
+ },
+ "shelf": {
+  "dims_m": [
+   1.4,
+   0.6,
+   1.0
+  ],
+  "z_min": 0.0,
+  "tris": 96,
+  "materials": [
+   "M_ShelfMetal"
+  ],
+  "uv": true
+ },
+ "cabinet": {
+  "dims_m": [
+   1.4,
+   0.63,
+   1.8
+  ],
+  "z_min": 0.0,
+  "tris": 60,
+  "materials": [
+   "M_CabinetGrey",
+   "M_WhitePlastic",
+   "M_Steel"
+  ],
+  "uv": true
+ },
+ "reception_desk": {
+  "dims_m": [
+   4.1,
+   1.1,
+   1.35
+  ],
+  "z_min": 0.0,
+  "tris": 36,
+  "materials": [
+   "M_DeskWood",
+   "M_WhitePlastic",
+   "M_GlassPanel"
+  ],
+  "uv": true
+ },
+ "trolley": {
+  "dims_m": [
+   0.98,
+   0.6,
+   1.275
+  ],
+  "z_min": 0.0,
+  "tris": 516,
+  "materials": [
+   "M_Steel",
+   "M_Rubber",
+   "M_WhitePlastic"
+  ],
+  "uv": true
+ },
+ "wheelchair": {
+  "dims_m": [
+   0.995,
+   0.595,
+   1.055
+  ],
+  "z_min": 0.0,
+  "tris": 628,
+  "materials": [
+   "M_FabricBlue",
+   "M_Rubber",
+   "M_Steel"
+  ],
+  "uv": true
+ },
+ "elevator_car": {
+  "dims_m": [
+   2.86,
+   2.92,
+   2.56
+  ],
+  "z_min": -0.1,
+  "tris": 72,
+  "materials": [
+   "M_ElevatorSteel",
+   "M_WhitePlastic"
+  ],
+  "uv": true
+ },
+ "pkg_gloves": {
+  "dims_m": [
+   0.24,
+   0.16,
+   0.148
+  ],
+  "z_min": 0.0,
+  "tris": 24,
+  "materials": [
+   "M_Pkg_gloves",
+   "M_WhitePlastic"
+  ],
+  "uv": true
+ },
+ "pkg_syringes_sealed": {
+  "dims_m": [
+   0.24,
+   0.16,
+   0.148
+  ],
+  "z_min": 0.0,
+  "tris": 24,
+  "materials": [
+   "M_Pkg_syringes_sealed",
+   "M_WhitePlastic"
+  ],
+  "uv": true
+ },
+ "pkg_gauze": {
+  "dims_m": [
+   0.24,
+   0.16,
+   0.148
+  ],
+  "z_min": 0.0,
+  "tris": 24,
+  "materials": [
+   "M_Pkg_gauze",
+   "M_WhitePlastic"
+  ],
+  "uv": true
+ },
+ "pkg_masks": {
+  "dims_m": [
+   0.24,
+   0.16,
+   0.148
+  ],
+  "z_min": 0.0,
+  "tris": 24,
+  "materials": [
+   "M_Pkg_masks",
+   "M_WhitePlastic"
+  ],
+  "uv": true
+ },
+ "_shell": {
+  "SM_Shell_Walls": {
+   "tris": 1656
+  },
+  "SM_Shell_Slabs": {
+   "tris": 84
+  },
+  "SM_Shell_FloorTiles": {
+   "tris": 336
+  }
+ }
+}

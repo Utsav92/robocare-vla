@@ -1,0 +1,915 @@
+{
+ "instances": [
+  {
+   "asset": "SM_reception_desk",
+   "location_cm": [
+    -1400.0,
+    475.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_waiting_chair",
+   "location_cm": [
+    -1900.0,
+    730.0,
+    0.0
+   ],
+   "yaw_deg": -90.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_waiting_chair",
+   "location_cm": [
+    -1780.0,
+    730.0,
+    0.0
+   ],
+   "yaw_deg": -90.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_waiting_chair",
+   "location_cm": [
+    -1660.0,
+    730.0,
+    0.0
+   ],
+   "yaw_deg": -90.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_waiting_chair",
+   "location_cm": [
+    -1540.0,
+    730.0,
+    0.0
+   ],
+   "yaw_deg": -90.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    -700.0,
+    760.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    -510.0,
+    760.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    -320.0,
+    760.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_shelf",
+   "location_cm": [
+    -140.0,
+    760.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_shelf",
+   "location_cm": [
+    30.0,
+    760.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_shelf",
+   "location_cm": [
+    200.0,
+    760.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    500.0,
+    760.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    690.0,
+    760.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    880.0,
+    760.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    1200.0,
+    760.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    1390.0,
+    760.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    1580.0,
+    760.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    1700.0,
+    760.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    1890.0,
+    760.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    2080.0,
+    760.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    -1900.0,
+    -760.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    -1710.0,
+    -760.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    -1520.0,
+    -760.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    -1100.0,
+    -760.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    -910.0,
+    -760.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    -300.0,
+    -760.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    -110.0,
+    -760.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    80.0,
+    -760.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    500.0,
+    -760.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    690.0,
+    -760.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    880.0,
+    -760.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    1100.0,
+    -760.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    1290.0,
+    -760.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    1480.0,
+    -760.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_bed",
+   "location_cm": [
+    -1610.0,
+    555.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_bedside",
+   "location_cm": [
+    -1610.0,
+    715.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_patient_chair",
+   "location_cm": [
+    -1940.0,
+    695.0,
+    400.0
+   ],
+   "yaw_deg": -180.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_handover_table",
+   "location_cm": [
+    -1820.0,
+    350.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_bed",
+   "location_cm": [
+    -1010.0,
+    555.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_bedside",
+   "location_cm": [
+    -1010.0,
+    715.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_patient_chair",
+   "location_cm": [
+    -1340.0,
+    695.0,
+    400.0
+   ],
+   "yaw_deg": -180.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_handover_table",
+   "location_cm": [
+    -1220.0,
+    350.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_bed",
+   "location_cm": [
+    -410.0,
+    555.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_bedside",
+   "location_cm": [
+    -410.0,
+    715.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_patient_chair",
+   "location_cm": [
+    -740.0,
+    695.0,
+    400.0
+   ],
+   "yaw_deg": -180.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_handover_table",
+   "location_cm": [
+    -620.0,
+    350.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_bed",
+   "location_cm": [
+    190.0,
+    555.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_bedside",
+   "location_cm": [
+    190.0,
+    715.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_patient_chair",
+   "location_cm": [
+    -140.0,
+    695.0,
+    400.0
+   ],
+   "yaw_deg": -180.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_handover_table",
+   "location_cm": [
+    -20.0,
+    350.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_bed",
+   "location_cm": [
+    790.0,
+    555.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_bedside",
+   "location_cm": [
+    790.0,
+    715.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_patient_chair",
+   "location_cm": [
+    460.0,
+    695.0,
+    400.0
+   ],
+   "yaw_deg": -180.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_handover_table",
+   "location_cm": [
+    580.0,
+    350.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_bed",
+   "location_cm": [
+    1340.0,
+    555.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_bedside",
+   "location_cm": [
+    1340.0,
+    715.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_patient_chair",
+   "location_cm": [
+    1060.0,
+    695.0,
+    400.0
+   ],
+   "yaw_deg": -180.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_handover_table",
+   "location_cm": [
+    1130.0,
+    350.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_shelf",
+   "location_cm": [
+    1560.0,
+    760.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_shelf",
+   "location_cm": [
+    1730.0,
+    760.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_shelf",
+   "location_cm": [
+    1900.0,
+    760.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_bed",
+   "location_cm": [
+    -1610.0,
+    -555.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_bedside",
+   "location_cm": [
+    -1610.0,
+    -715.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_patient_chair",
+   "location_cm": [
+    -1940.0,
+    -695.0,
+    400.0
+   ],
+   "yaw_deg": -180.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_handover_table",
+   "location_cm": [
+    -1820.0,
+    -350.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_bed",
+   "location_cm": [
+    -1010.0,
+    -555.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_bedside",
+   "location_cm": [
+    -1010.0,
+    -715.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_patient_chair",
+   "location_cm": [
+    -1340.0,
+    -695.0,
+    400.0
+   ],
+   "yaw_deg": -180.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_handover_table",
+   "location_cm": [
+    -1220.0,
+    -350.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_bed",
+   "location_cm": [
+    -410.0,
+    -555.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_bedside",
+   "location_cm": [
+    -410.0,
+    -715.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_patient_chair",
+   "location_cm": [
+    -740.0,
+    -695.0,
+    400.0
+   ],
+   "yaw_deg": -180.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_handover_table",
+   "location_cm": [
+    -620.0,
+    -350.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    -100.0,
+    -760.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    90.0,
+    -760.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    280.0,
+    -760.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    700.0,
+    -760.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    890.0,
+    -760.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    1500.0,
+    -760.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    1690.0,
+    -760.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_cabinet",
+   "location_cm": [
+    1880.0,
+    -760.0,
+    400.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_elevator_car",
+   "location_cm": [
+    2150.0,
+    -0.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_trolley",
+   "location_cm": [
+    -1750.0,
+    90.0,
+    0.0
+   ],
+   "yaw_deg": 0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_trolley",
+   "location_cm": [
+    350.0,
+    -550.0,
+    400.0
+   ],
+   "yaw_deg": 0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_pkg_gloves",
+   "location_cm": [
+    -100.0,
+    760.0,
+    99.5
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_pkg_syringes_sealed",
+   "location_cm": [
+    0.0,
+    760.0,
+    99.5
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_pkg_gauze",
+   "location_cm": [
+    70.0,
+    760.0,
+    99.5
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_pkg_masks",
+   "location_cm": [
+    200.0,
+    760.0,
+    99.5
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": false
+  },
+  {
+   "asset": "SM_wheelchair",
+   "location_cm": [
+    -1900.0,
+    720.0,
+    0.0
+   ],
+   "yaw_deg": -0.0,
+   "visual_only": true
+  },
+  {
+   "asset": "SM_wheelchair",
+   "location_cm": [
+    -1820.0,
+    740.0,
+    0.0
+   ],
+   "yaw_deg": -22.92,
+   "visual_only": true
+  },
+  {
+   "asset": "SM_wheelchair",
+   "location_cm": [
+    -300.0,
+    -300.0,
+    0.0
+   ],
+   "yaw_deg": -45.84,
+   "visual_only": true
+  }
+ ],
+ "note": "MuJoCo/Blender m, right-handed -> UE cm, left-handed; origin of every prop is on the floor"
+}
